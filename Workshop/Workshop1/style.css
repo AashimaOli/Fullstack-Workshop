@@ -1,0 +1,190 @@
+:root {
+  --blue: #0056d2;
+  --dark: #0f1f3d;
+  --soft: #eef4ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: white;
+}
+
+img, video { max-width: 100%; display: block; }
+
+/* Header + nav (Flexbox) */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 6%;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo { font-size: 1.5rem; color: var(--dark); text-decoration: none; }
+.logo b { color: var(--blue); }
+
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+
+nav a {
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover { color: var(--blue); border-color: var(--blue); }
+
+/* Hero (Flexbox) */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 6%;
+  background: var(--soft);
+}
+
+.hero-text { flex: 1 1 340px; }
+.hero h1 { font-size: 2.6rem; line-height: 1.2; color: var(--dark); margin-bottom: 14px; }
+.hero p { color: #4b5563; margin-bottom: 24px; }
+
+.hero figure { flex: 1 1 300px; max-width: 460px; }
+.hero img { border-radius: 20px; box-shadow: 0 12px 30px rgba(0, 86, 210, 0.25); }
+
+figcaption { margin-top: 8px; font-size: 0.9rem; color: #6b7280; text-align: center; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 8px;
+  background: var(--blue);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.btn:hover { background: #003f9e; transform: translateY(-2px); }
+
+/* Features (Flexbox) */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 6% 10px;
+}
+
+.features article {
+  flex: 1 1 220px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.features h3 { color: var(--blue); }
+
+/* Page layout (Grid) */
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  padding: 30px 6% 50px;
+}
+
+section { margin-bottom: 40px; }
+
+h2 {
+  margin-bottom: 16px;
+  color: var(--dark);
+  font-size: 1.6rem;
+}
+
+/* Course cards (Grid) */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.cards article {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 14px;
+  transition: 0.2s;
+}
+
+.cards article:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); transform: translateY(-4px); }
+.cards h3, .cards p { padding: 0 14px; }
+.cards h3 { margin-top: 10px; }
+.cards p { color: #6b7280; }
+
+/* Media */
+.video { max-width: 640px; margin-bottom: 16px; }
+video { width: 100%; border-radius: 12px; background: black; }
+audio { width: 100%; max-width: 640px; }
+
+/* Resources */
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+
+.links a {
+  display: block;
+  padding: 10px 20px;
+  border: 2px solid var(--blue);
+  border-radius: 8px;
+  color: var(--blue);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.links a:hover { background: var(--blue); color: white; }
+
+/* Sidebar */
+aside {
+  align-self: start;
+  padding: 20px;
+  background: var(--soft);
+  border-left: 5px solid var(--blue);
+  border-radius: 12px;
+}
+
+aside ul { list-style: none; }
+aside li { padding: 10px 0; border-bottom: 1px solid #d6e2fb; }
+aside li:last-child { border: none; }
+
+/* Footer */
+footer {
+  padding: 22px;
+  text-align: center;
+  background: var(--dark);
+  color: #c7d2e5;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2.1rem; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  header { flex-direction: column; }
+  .cards { grid-template-columns: 1fr; }
+  .hero { padding: 40px 6%; }
+}
