@@ -32,7 +32,7 @@ header {
 }
 
 .logo { font-size: 1.5rem; color: var(--dark); text-decoration: none; }
-.logo b { color: var(--blue); }
+
 
 nav { display: flex; flex-wrap: wrap; gap: 20px; }
 
