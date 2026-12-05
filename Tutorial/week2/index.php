@@ -10,7 +10,7 @@ index.php
 	<h1>Week 2 - Advanced PHP</h1> 
 	<p>Full Stack Web Development - Week 2 Tutorial</p> 
 	<?php 
-	require_once 'functions.php';
+	require_once('functions.php');
 
 	//EXERCISE 1
 	echo "<br><br> Exercise 1: <br><br>";
