@@ -3,9 +3,9 @@
 $siteName = "LearnSimple";
 
 $nav = [
-  "courses"   => "Courses",
-  "media"     => "Watch & Listen",
-  "resources" => "Resources",
+  "courses.php"   => "Courses",
+  "media.php"     => "Watch & Listen",
+  "resources.php" => "Resources",
 ];
 
 $features = [
