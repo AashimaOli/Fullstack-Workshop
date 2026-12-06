@@ -1,21 +1,8 @@
-<?php require_once "function.php"; ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($siteName) ?> | Watch &amp; Listen</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header>
-    <a class="logo" href="index.php">Learn<b>Simple</b></a>
-    <nav>
-      <?php foreach ($nav as $page => $label): ?>
-        <a href="<?= e($page) ?>"><?= e($label) ?></a>
-      <?php endforeach; ?>
-    </nav>
-  </header>
+<?php
+  require_once "functions.php";
+  $pageTitle = "Watch & Listen";
+  include "header.php";
+?>
 
   <main>
     <section id="media" class="layout" style="grid-template-columns: 1fr;">
@@ -37,8 +24,4 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; <?= currentYear() ?> <?= e($siteName) ?> | 5CS045 Week 1 Workshop</p>
-  </footer>
-</body>
-</html>
+<?php include "footer.php"; ?>
