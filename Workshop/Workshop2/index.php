@@ -13,8 +13,8 @@
   <header>
     <a class="logo" href="#top">Learn<b>Simple</b></a>
     <nav>
-      <?php foreach ($nav as $id => $label): ?>
-        <a href="#<?= e($id) ?>"><?= e($label) ?></a>
+      <?php foreach ($nav as $page => $label): ?>
+        <a href="<?= e($page) ?>"><?= e($label) ?></a>
       <?php endforeach; ?>
     </nav>
   </header>
@@ -25,7 +25,7 @@
       <div class="hero-text">
         <h1>Learn skills that<br>move your career forward</h1>
         <p>Simple lessons, clear goals and free resources made for students.</p>
-        <a class="btn" href="#courses">Explore Courses</a>
+        <a class="btn" href="courses.php">Explore Courses</a>
       </div>
       <figure>
         <img src="https://i.pinimg.com/236x/e4/73/ba/e473ba0bc2b63c5930844b086dff29aa.jpg?w=900"
