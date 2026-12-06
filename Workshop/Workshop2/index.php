@@ -1,31 +1,55 @@
 
-<?php require_once "function.php"; ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= e($siteName) ?> | Student Learning Platform</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<?php
+  require_once "functions.php";
+  $pageTitle = "Student Learning Platform";
 
-  <header>
-    <a class="logo" href="#top">Learn<b>Simple</b></a>
-    <nav>
-      <?php foreach ($nav as $page => $label): ?>
-        <a href="<?= e($page) ?>"><?= e($label) ?></a>
-      <?php endforeach; ?>
-    </nav>
-  </header>
+  $features = [
+    ["Short Lessons", "Learn in 10 minutes a day.",
+     "localvideo", "Photos/video.mp4", "Short lesson video"],
+    ["Practice", "Try quick exercises as you learn.",
+     "image", "Photos/practice.jpeg", "Student practicing"],
+    ["Free Access", "All materials are free for students.",
+     "image", "Photos/freeAccess.jpeg", "Free learning materials"],
+  ];
 
+
+  $featuredCourses = [
+    [
+      "title"       => "Programming",
+      "description" => "Variables, loops and functions.",
+      "image"       => "https://i.pinimg.com/1200x/39/de/a6/39dea6832eb68b1bf701cb76bb1b6ed4.jpg",
+      "alt"         => "Laptop, notes and coffee on a study desk",
+      "category"    => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title"       => "Data Basics",
+      "description" => "Read and understand data.",
+      "image"       => "https://i.pinimg.com/736x/98/cf/c6/98cfc6d00332ee28072d98c747f8234f.jpg",
+      "alt"         => "A hand touching a data analysis dashboard",
+      "category"    => ["Level" => "Beginner", "Length" => "4 weeks"]
+    ],
+    [
+      "title"       => "AI Fundamentals",
+      "description" => "How modern AI works.",
+      "image"       => "https://i.pinimg.com/736x/0a/e2/8f/0ae28f3610d706df41d8b092a5ebc9bb.jpg",
+      "alt"         => "A roadmap poster for learning AI",
+      "category"    => ["Level" => "Intermediate", "Length" => "8 weeks"]
+    ],
+  ];
+
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks      = getTotalWeeks($featuredCourses);
+
+  include "header.php";
+?>
   <main>
 
     <section class="hero" id="top">
       <div class="hero-text">
         <h1>Learn skills that<br>move your career forward</h1>
         <p>Simple lessons, clear goals and free resources made for students.</p>
-        <a class="btn" href="courses.php">Explore Courses</a>
+        <a class="btn" href="#courses">Explore Courses</a>
       </div>
       <figure>
         <img src="https://i.pinimg.com/236x/e4/73/ba/e473ba0bc2b63c5930844b086dff29aa.jpg?w=900"
@@ -34,7 +58,7 @@
       </figure>
     </section>
 
-           <section id="why" class="features">
+    <section id="why" class="features">
       <?php foreach ($features as [$title, $text, $type, $src, $alt]): ?>
         <article>
           <?php if ($type === "video"): ?>
@@ -56,50 +80,46 @@
         <section id="courses">
           <h2>Popular Courses</h2>
           <div class="cards">
-            <?php foreach ($courses as [$title, $text, $img]): ?>
+            <?php foreach ($featuredCourses as $course): ?>
               <article>
-                <img src="<?= e($img) ?>" alt="<?= e($title) ?> course">
-                <h3><?= e($title) ?></h3>
-                <p><?= e($text) ?></p>
+                <img src="<?= e($course["image"]) ?>" alt="<?= e($course["alt"]) ?>">
+                <h3><?= e($course["title"]) ?></h3>
+                <p><?= e($course["description"]) ?></p>
+                <span><?= e($course["category"]["Level"]) ?></span>
+                <span><?= e(formatDuration((int) $course["category"]["Length"])) ?></span>
               </article>
             <?php endforeach; ?>
           </div>
         </section>
 
-        <section id="media">
-          <h2>Watch &amp; Listen</h2>
-          <figure class="video">
-            <iframe
-              src="https://www.youtube.com/embed/AjLQtVu9sto"
-              title="Welcome to LearnSimple"
-              allowfullscreen>
-            </iframe>
-            <figcaption>Welcome to LearnSimple</figcaption>
-          </figure>
-          <audio controls>
-            <source src="Photos/Pufino%20-%20Fantasy%20(freetouse.com).mp3" type="audio/mpeg">
-            Your browser does not support the audio tag.
-          </audio>
+        <section id="beginner">
+          <h2>Beginner Courses</h2>
+          <div class="cards">
+            <?php foreach ($beginnerCourses as $course): ?>
+              <article>
+                <img src="<?= e($course["image"]) ?>" alt="<?= e($course["alt"]) ?>">
+                <h3><?= e($course["title"]) ?></h3>
+                <p><?= e($course["description"]) ?></p>
+                <span><?= e($course["category"]["Level"]) ?></span>
+                <span><?= e(formatDuration((int) $course["category"]["Length"])) ?></span>
+              </article>
+            <?php endforeach; ?>
+          </div>
         </section>
 
-        <section id="resources">
-          <h2>Free Resources</h2>
-          <ul class="links">
-            <?php foreach ($resources as $name => $url): ?>
-              <li><a href="<?= e($url) ?>"><?= e($name) ?></a></li>
+        <section id="glance">
+          <h2>Course at a glance</h2>
+          <ul class="glance">
+            <?php foreach ($courseSummaries as $line): ?>
+              <li><?= e($line) ?></li>
             <?php endforeach; ?>
           </ul>
+          <p class="total">Total study time: <?= e(formatDuration($totalWeeks)) ?></p>
         </section>
-      </div>
 
-     
+      </div>
 
     </div>
   </main>
 
-  <footer>
-    <p>&copy; <?= currentYear() ?> <?= e($siteName) ?> | 5CS045 Week 1 Workshop</p>
-  </footer>
-
-</body>
-</html>
+<?php include "footer.php"; ?>
